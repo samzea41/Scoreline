@@ -1,6 +1,35 @@
-composer.phar
-/vendor/
 
 # Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
 # You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
 # composer.lock
+# Environment & Secrets (CRITICAL cho Public repo)
+
+
+composer.phar
+/vendor/
+
+.env
+.env.*
+!.env.example
+
+# PHP / Composer / PHPUnit / Monolog
+/vendor/
+composer.phar
+.phpunit.result.cache
+/logs/
+*.log
+
+# Docker / Local Data
+docker-compose.override.yml
+/data/mysql/
+
+# Frontend / Node (chuẩn bị sẵn cho JS & React + TS ở v2.1+)
+node_modules/
+dist/
+build/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
