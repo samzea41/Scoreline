@@ -1,0 +1,706 @@
+/* SCORELINE v0: STYLES TEMPLATE, "COURT" LOOK
+   What you are building (pictures in css-guide):
+   target-phone.png (light), target-phone-night.png (night), target-wide.png (both).
+
+   THE IDEA: every match day is a volleyball court seen from above.
+   - The host school's panel is the court, with a pale boundary line inside its edge.
+   - On wide screens a pale center line splits the matches into two halves.
+   - Square corners everywhere, because courts have square corners.
+   - Chili red is the frame and the signal: header, winner, current page, cutoff line.
+   - Stormy blue is everything else: page, court, cards, text.
+
+   VINTAGE + MODERN: which font goes where
+   - Scoreline Logo       the word "Scoreline" in the header. Oleo Script with only 8 letters.
+   - Rokkitt 800          page titles (h1) and the host school.
+   - Work Sans 600        section headings (h2) only.
+   - Inter 400 to 700     everything people read fast: names, scores, tables, nav.
+   Every font choice is explained in css-guide/project-guide.md.
+
+   How to use this file:
+   1. Keep this as v0/assets/css/styles.css (it includes your sr-only rule).
+   2. Do one step at a time. Read the same step in library-example.css first.
+   3. All TODOs are done. css-guide/project-guide.md explains each part. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rokkitt";
+  src: url("../fonts/rokkitt-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fonts/work-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Scoreline Logo";
+  src: url("../fonts/scoreline-logo.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 105.7%;
+  ascent-override: 91.7%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Rokkitt Fallback";
+  src: local("Times New Roman Bold"), local("Liberation Serif Bold");
+  font-weight: 800;
+  size-adjust: 103.2%;
+  ascent-override: 79.1%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 600;
+  size-adjust: 103.4%;
+  ascent-override: 89.9%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Page and cards */
+  --color-page: #e9f3fe; /* behind everything */
+  --color-card: #ffffff; /* match cards, team cards, tables */
+  --color-text: #384959; /* normal text on the page and on cards */
+  --color-muted: #4f6b85; /* quiet text and badge borders */
+  --color-link: #384959; /* links on the page and on cards */
+  --color-rule: #bdddfc; /* thin lines and the loser's box */
+
+  /* 2. The court */
+  --color-court: #384959; /* host panel, table header, team initials */
+  --color-on-court: #ffffff; /* text on the court */
+  --color-court-line: #bdddfc; /* boundary line and center line */
+
+  /* 3. The signal */
+  --color-winner: #cd1c18; /* winner's box, cutoff line, live message */
+  --color-on-winner: #ffffff; /* number inside the winner's box */
+
+  /* 4. The header */
+  --color-header: #9b1313; /* the bar at the top */
+  --color-on-header: #ffffff; /* logo and links in the bar */
+  --color-current: #ffa896; /* line under the current page */
+
+  /* FONTS: the browser tries each name from left to right */
+  --font-logo: "Scoreline Logo", "Rokkitt", Georgia, serif;
+  --font-title: "Rokkitt", "Rokkitt Fallback", Georgia, serif;
+  --font-heading: "Work Sans", "Work Sans Fallback", Arial, sans-serif;
+  --font-body: "Inter", "Inter Fallback", Arial, sans-serif;
+
+  --space-s: 0.5rem; /* 8px */
+  --space-m: 1rem; /* 16px */
+  --space-l: 2rem; /* 32px */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 1. Page and cards */
+    --color-page: #18212a;
+    --color-card: #25313d;
+    --color-text: #e6f0fa;
+    --color-muted: #a3bbd2;
+    --color-link: #88bdf2;
+    --color-rule: #435669;
+
+    /* 2. The court */
+    --color-court: #384959;
+    --color-on-court: #ffffff;
+    --color-court-line: #88bdf2;
+
+    /* 3. The signal */
+    --color-winner: #ffa896;
+    --color-on-winner: #38000a;
+
+    /* 4. The header */
+    --color-header: #38000a;
+    --color-on-header: #ffffff;
+    --color-current: #ffa896;
+  }
+}
+
+*,
+*::before,
+*::after {
+  /* width include padding and border */
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1 {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-link);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  background-color: var(--color-card);
+  color: var(--color-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:focus-visible,
+.match-days a:focus-visible {
+  outline-offset: -6px;
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m) var(--space-m) 0;
+  border-bottom: 6px double var(--color-current);
+  background-color: var(--color-header);
+  color: var(--color-on-header);
+}
+
+.logo {
+  color: var(--color-on-header);
+  font-family: var(--font-logo);
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-m); /* no gap between lines, 16px between links */
+}
+
+.site-header li a {
+  color: var(--color-on-header);
+  border-bottom: 4px solid transparent;
+  display: block;
+  padding: 0.625rem 0;
+  font-size: 0.9375rem; /* 15px: all 4 links fit one row at 375px */
+  text-decoration: none;
+}
+
+.site-header [aria-current="page"] {
+  border-bottom-color: var(--color-current);
+  font-weight: 700;
+}
+
+main,
+.site-footer {
+  padding: var(--space-m);
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+main > * + *,
+section > * + * {
+  margin-top: var(--space-m);
+}
+
+main > section {
+  margin-top: var(
+    --space-l
+  ); /* more air between big sections than inside them */
+  scroll-margin-top: 5rem;
+}
+
+.site-footer {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.match-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.match {
+  background-color: var(--color-card);
+  color: var(
+    --color-text
+  ); /* needed: these cards sit inside the court, where text is white */
+  padding: var(--space-s) 0.75rem;
+}
+
+.match-status {
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.75rem; /* 12px */
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid currentColor;
+  margin-bottom: var(--space-s);
+}
+
+.match-days {
+  position: sticky; /* stays at the top while scroll the matches */
+  top: 0;
+  z-index: 1;
+}
+
+.match-days ul {
+  background-color: var(--color-card);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.match-days a {
+  color: var(--color-text);
+  border-bottom: 4px solid var(--color-court);
+  display: block;
+  padding: 0.75rem var(--space-s);
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+main:has(#feb-1:target) .match-days a[href="#feb-1"],
+main:has(#feb-8:target) .match-days a[href="#feb-8"],
+main:has(#feb-21:target) .match-days a[href="#feb-21"],
+main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
+  background-color: var(--color-court);
+  color: var(--color-on-court);
+  border-bottom-color: var(--color-winner);
+}
+
+.event-group {
+  background-color: var(--color-court);
+  color: var(--color-on-court);
+  padding: var(--space-m);
+  outline: 3px solid var(--color-court-line);
+  outline-offset: -8px;
+}
+
+.event-header {
+  color: var(--color-on-court);
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) 0.25rem 0.875rem;
+  cursor: pointer;
+  list-style: none; /* hides the browser's own triangle */
+}
+
+.event-header::-webkit-details-marker {
+  display: none; /* the same, for older Safari */
+}
+
+.event-header::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-left: auto; /* pushes the arrow to the far right */
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg); /* points down: closed */
+}
+
+.event-group[open] > .event-header::after {
+  transform: rotate(-135deg); /* points up: open */
+}
+
+.event-title {
+  font-family: var(--font-title);
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.match-count {
+  padding: 0 0.375rem;
+  border: 1px solid currentColor;
+  font-size: 0.875rem;
+}
+
+.competitor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 2.25rem;
+}
+
+.competitor + .competitor {
+  margin-top: 0.25rem;
+}
+
+.team {
+  flex: 1; /* take all the space the numbers leave */
+  min-width: 0; /* allow shrinking, so long names wrap */
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.set-scores {
+  display: flex;
+  flex-shrink: 0;
+  width: 5.25rem; /* room for 3 sets of 1.75rem, so 2-set matches line up too */
+}
+
+.set-scores span {
+  width: 1.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums; /* every digit equally wide */
+}
+
+/* A set this team lost: quiet. The won sets stay dark, so can read who won each one */
+.lost {
+  color: var(--color-muted);
+}
+
+.set-scores span:not(.lost),
+.score-table td:not(.lost) {
+  font-weight: 600;
+}
+
+.sets {
+  border: 2px solid var(--color-rule); /* the loser's box: an outline, no fill */
+  flex-shrink: 0;
+  width: 2rem; /* fixed: a narrow "1" would shift the scores beside it */
+  font-family: var(--font-title); /* slab numbers, like an old scoreboard */
+  font-size: 1.375rem;
+  font-weight: 800;
+  padding-top: 0.125rem;
+  line-height: 1.625rem;
+  text-align: center;
+}
+
+.is-winner .team {
+  font-weight: 700;
+}
+
+.is-winner .sets {
+  background-color: var(
+    --color-winner
+  ); /* filled = winner, even without seeing color */
+  border-color: var(--color-winner);
+  color: var(--color-on-winner);
+}
+
+.score-note-link {
+  display: inline-block;
+  padding: 0.625rem 0;
+  font-size: 0.875rem;
+}
+
+.score-note {
+  /* No color needed: it sits in .event-group and inherits the white court text */
+  font-size: 0.875rem;
+  scroll-margin-top: 5rem; /* the "Score note" link stops below the sticky day strip */
+}
+
+.event-group .score-note {
+  margin-top: var(--space-m);
+  padding: 0 0.25rem var(--space-s);
+}
+
+/* 5c. Live Scores only */
+
+.live-status {
+  background-color: var(--color-card);
+  border-left: 5px solid var(--color-winner);
+  padding: 0.75rem var(--space-m);
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-table caption {
+  padding-bottom: var(--space-s);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.score-table th,
+.score-table td {
+  border-top: 1px solid var(--color-rule);
+  padding: var(--space-s) 0.25rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.score-table th {
+  font-weight: 400;
+}
+
+.score-table thead th {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.score-table tr > :first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* The second column is "Sets Won": the same scoreboard numbers as on Schedule */
+.score-table td:nth-child(2) {
+  font-family: var(--font-title);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.table-wrapper {
+  background-color: var(--color-card);
+  overflow-x: auto;
+  position: relative; /* keeps the hidden "Not invited" text inside this box */
+}
+
+.standings {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.standings caption {
+  color: var(--color-muted);
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.standings th,
+.standings td {
+  border-top: 1px solid var(--color-rule);
+  padding: 0.625rem 0.75rem;
+  text-align: center;
+}
+
+.standings thead th {
+  background-color: var(--color-court);
+  color: var(--color-on-court);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.standings tbody th {
+  background-color: var(--color-card);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The Team column stays visible while the numbers scroll */
+.standings th:nth-child(2) {
+  position: sticky;
+  left: 0;
+  min-width: 9.5rem; /* names wrap to 2 lines, not 5 */
+  text-align: left;
+}
+
+.non-qualified-group tr:first-child > * {
+  border-top: 5px solid var(--color-winner); /* the regionals cutoff */
+}
+
+.standings tr:target,
+.standings tr:target th {
+  background-color: var(--color-rule); /* the row someone reached from Teams */
+}
+
+.team-card .status-badge {
+  margin-top: 0.25rem;
+}
+
+.status-badge {
+  border: 2px solid var(--color-muted);
+  display: inline-block;
+  padding: 0 var(--space-s);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.team-grid {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.team-card {
+  background-color: var(--color-card);
+  display: grid;
+  grid-template-columns: auto 1fr; /* badge, then everything else */
+  column-gap: var(--space-m);
+  align-content: start;
+  padding: var(--space-m);
+}
+
+.team-card > * {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.team-card a {
+  padding: 0.625rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.team-badge {
+  background-color: var(--color-court);
+  color: var(--color-on-court);
+  grid-column: 1;
+  grid-row: 1 / span 4; /* beside all the text, so it adds no empty space */
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  outline: 1px solid var(--color-court-line);
+  outline-offset: -5px; /* a stitched edge, like a jersey patch */
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (width >= 40em) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-inline: max(
+      var(--space-m),
+      calc((100% - 1200px) / 2 + var(--space-m))
+    );
+  }
+
+  .logo {
+    padding-bottom: var(--space-s);
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  main {
+    padding-block: var(--space-l);
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr 1fr; /* 10 teams make 5 full rows */
+  }
+}
+
+@media (width >= 60em) {
+  .event-title {
+    font-size: 2.5rem;
+  }
+
+  .event-group {
+    padding: 1.75rem;
+  }
+
+  .match-list {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+  }
+
+  .event-group .match-list {
+    position: relative; /* the center line measures itself against this box */
+    column-gap: 3rem;
+  }
+
+  .event-group .match-list::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background-color: var(--color-court-line);
+    transform: translateX(-50%);
+  }
+}

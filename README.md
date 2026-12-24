@@ -1,2 +1,12 @@
 # Scoreline
-A live sports-score platform for real leagues, where each league has its own owner, scorekeepers and fans, scores update live, standings recalculate every hour, and every endpoint is tested for every role.
+# Scoreline
+
+Scores, schedule, standings and teams for a volleyball league
+(2026 NECVL D3 East). Unofficial student project.
+
+**Live site:** https://samzea41.github.io/Scoreline/v0/
+
+## Status
+- **v0 (now):** four static pages in HTML and CSS
+- **v1.0 (next):** PHP and MySQL, with live scores
+- **v2.0 (planned):** several leagues, roles and security tests
