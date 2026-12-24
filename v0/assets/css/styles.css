@@ -124,7 +124,6 @@
 *,
 *::before,
 *::after {
-  /* width include padding and border */
   box-sizing: border-box;
 }
 
@@ -666,7 +665,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   }
 
   .event-group .match-list {
-    position: relative; /* the center line measures itself against this box */
+    position: relative;
     column-gap: 3rem;
   }
 
