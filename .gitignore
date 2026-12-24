@@ -1,39 +1,37 @@
-
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-# composer.lock
-# Environment & Secrets (CRITICAL cho Public repo)
-
-
-composer.phar
-/vendor/
-
+# Secrets: this repo is public
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+id_rsa*
+id_ed25519*
 
-# PHP / Composer / PHPUnit / Monolog
-/vendor/
+# Databases: ignore every SQL file except the schema and seed data
+*.sql
+*.sql.gz
+!/database/*.sql
+/data/
+
+# PHP
+vendor/
 composer.phar
-.phpunit.result.cache
-/logs/
+logs/
 *.log
+.phpunit.cache/
+.phpunit.result.cache
 
-# Docker / Local Data
+compose.override.yaml
 docker-compose.override.yml
-/data/mysql/
 
-# Frontend / Node (chuẩn bị sẵn cho JS & React + TS ở v2.1+)
 node_modules/
-dist/
-build/
+/dist/
+/build/
 
-# OS & Editor junk
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
-# Local only: full font downloads, and a logo made with a demo font
 font-sources/
 scoreline.svg

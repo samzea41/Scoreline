@@ -1,5 +1,4 @@
 # Scoreline
-# Scoreline
 
 Scores, schedule, standings and teams for a volleyball league
 (2026 NECVL D3 East). Unofficial student project.

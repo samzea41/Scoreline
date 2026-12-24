@@ -1,26 +1,3 @@
-/* SCORELINE v0: STYLES TEMPLATE, "COURT" LOOK
-   What you are building (pictures in css-guide):
-   target-phone.png (light), target-phone-night.png (night), target-wide.png (both).
-
-   THE IDEA: every match day is a volleyball court seen from above.
-   - The host school's panel is the court, with a pale boundary line inside its edge.
-   - On wide screens a pale center line splits the matches into two halves.
-   - Square corners everywhere, because courts have square corners.
-   - Chili red is the frame and the signal: header, winner, current page, cutoff line.
-   - Stormy blue is everything else: page, court, cards, text.
-
-   VINTAGE + MODERN: which font goes where
-   - Scoreline Logo       the word "Scoreline" in the header. Oleo Script with only 8 letters.
-   - Rokkitt 800          page titles (h1) and the host school.
-   - Work Sans 600        section headings (h2) only.
-   - Inter 400 to 700     everything people read fast: names, scores, tables, nav.
-   Every font choice is explained in css-guide/project-guide.md.
-
-   How to use this file:
-   1. Keep this as v0/assets/css/styles.css (it includes your sr-only rule).
-   2. Do one step at a time. Read the same step in library-example.css first.
-   3. All TODOs are done. css-guide/project-guide.md explains each part. */
-
 @font-face {
   font-family: "Inter";
   src: url("../fonts/inter-400-700.woff2") format("woff2");
