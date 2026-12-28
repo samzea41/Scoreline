@@ -6,6 +6,6 @@ Scores, schedule, standings and teams for a volleyball league
 **Live site:** https://samzea41.github.io/Scoreline/v0/
 
 ## Status
-- **v0 (now):** four static pages in HTML and CSS
-- **v1.0 (next):** PHP and MySQL, with live scores
-- **v2.0 (planned):** several leagues, roles and security tests
+- **v0:** four static pages in HTML and CSS
+- **v1.0 (now):** PHP and MySQL, with live scores
+- **v2.0 (next):** several leagues, roles and security tests
