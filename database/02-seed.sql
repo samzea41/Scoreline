@@ -1,14 +1,14 @@
-INSERT INTO teams (id, slug, name) VALUES
-    (1, 'usm', 'University of Southern Maine'),
-    (2, 'snhu', 'Southern New Hampshire University'),
-    (3, 'colby', 'Colby College'),
-    (4, 'bridgewater', 'Bridgewater State University'),
-    (5, 'une', 'University of New England'),
-    (6, 'bates', 'Bates College'),
-    (7, 'umaine-b', 'University of Maine - B'),
-    (8, 'umass-dartmouth', 'UMass Dartmouth'),
-    (9, 'champlain', 'Champlain College'),
-    (10, 'bowdoin-b', 'Bowdoin College - B');
+INSERT INTO teams (id, slug, name, badge) VALUES
+    (1, 'usm', 'University of Southern Maine', 'USM'),
+    (2, 'snhu', 'Southern New Hampshire University', 'SNHU'),
+    (3, 'colby', 'Colby College', 'COL'),
+    (4, 'bridgewater', 'Bridgewater State University', 'BSU'),
+    (5, 'une', 'University of New England', 'UNE'),
+    (6, 'bates', 'Bates College', 'BAT'),
+    (7, 'umaine-b', 'University of Maine - B', 'UMB'),
+    (8, 'umass-dartmouth', 'UMass Dartmouth', 'UMD'),
+    (9, 'champlain', 'Champlain College', 'CHA'),
+    (10, 'bowdoin-b', 'Bowdoin College - B', 'BOW');
 
 -- February 1, 2026, University of Southern Maine
 INSERT INTO matches (id, played_on, venue, team_a_id, team_b_id, status, score_note) VALUES
@@ -114,3 +114,5 @@ INSERT INTO sets (match_id, set_number, points_a, points_b) VALUES
     (43, 1, 25, 15), (43, 2, 25, 18),
     (44, 1, 25, 22), (44, 2, 25, 22),
     (45, 1, 25, 23), (45, 2, 20, 25), (45, 3, 15, 12);
+
+UPDATE matches SET is_forfeit = TRUE WHERE id IN (15, 16, 17, 18);

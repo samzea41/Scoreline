@@ -1,7 +1,8 @@
 CREATE TABLE teams (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     slug VARCHAR(100) NOT NULL UNIQUE,
-    name VARCHAR(150) NOT NULL UNIQUE
+    name VARCHAR(150) NOT NULL UNIQUE,
+    badge VARCHAR(5) NOT NULL UNIQUE
 );
 
 CREATE TABLE matches (
@@ -11,6 +12,7 @@ CREATE TABLE matches (
     team_a_id INT UNSIGNED NOT NULL,
     team_b_id INT UNSIGNED NOT NULL,
     status ENUM('scheduled', 'live', 'final') NOT NULL DEFAULT 'scheduled',
+    is_forfeit BOOLEAN NOT NULL DEFAULT FALSE,
     score_note VARCHAR(255) DEFAULT NULL,
     FOREIGN KEY (team_a_id) REFERENCES teams(id),
     FOREIGN KEY (team_b_id) REFERENCES teams(id),
