@@ -1,6 +1,7 @@
 FROM php:8.5-apache
 
 RUN docker-php-ext-install pdo_mysql
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 # Serve public/ only, so src/ and config/ have no web address.
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
