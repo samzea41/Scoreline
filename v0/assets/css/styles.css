@@ -62,42 +62,42 @@
 :root {
   color-scheme: light dark;
 
-  /* 1. Page and cards */
-  --color-page: #e9f3fe; /* behind everything */
+  /* Page and cards */
+  --color-page: #e9f3fe;
   --color-card: #ffffff; /* match cards, team cards, tables */
-  --color-text: #384959; /* normal text on the page and on cards */
-  --color-muted: #4f6b85; /* quiet text and badge borders */
-  --color-link: #384959; /* links on the page and on cards */
-  --color-rule: #bdddfc; /* thin lines and the loser's box */
+  --color-text: #384959;
+  --color-muted: #4f6b85;
+  --color-link: #384959;
+  --color-rule: #bdddfc;
 
-  /* 2. The court */
-  --color-court: #384959; /* host panel, table header, team initials */
-  --color-on-court: #ffffff; /* text on the court */
-  --color-court-line: #bdddfc; /* boundary line and center line */
+  /* Court */
+  --color-court: #384959; /* host panel, table header, badges */
+  --color-on-court: #ffffff;
+  --color-court-line: #bdddfc;
 
-  /* 3. The signal */
+  /* Winner */
   --color-winner: #cd1c18; /* winner's box, cutoff line, live message */
-  --color-on-winner: #ffffff; /* number inside the winner's box */
+  --color-on-winner: #ffffff;
 
-  /* 4. The header */
-  --color-header: #9b1313; /* the bar at the top */
-  --color-on-header: #ffffff; /* logo and links in the bar */
-  --color-current: #ffa896; /* line under the current page */
+  /* Header */
+  --color-header: #9b1313;
+  --color-on-header: #ffffff;
+  --color-current: #ffa896;
 
-  /* FONTS: the browser tries each name from left to right */
+  /* Fonts */
   --font-logo: "Scoreline Logo", "Rokkitt", Georgia, serif;
   --font-title: "Rokkitt", "Rokkitt Fallback", Georgia, serif;
   --font-heading: "Work Sans", "Work Sans Fallback", Arial, sans-serif;
   --font-body: "Inter", "Inter Fallback", Arial, sans-serif;
 
-  --space-s: 0.5rem; /* 8px */
-  --space-m: 1rem; /* 16px */
-  --space-l: 2rem; /* 32px */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* 1. Page and cards */
+    /* Page and cards */
     --color-page: #18212a;
     --color-card: #25313d;
     --color-text: #e6f0fa;
@@ -105,16 +105,16 @@
     --color-link: #88bdf2;
     --color-rule: #435669;
 
-    /* 2. The court */
+    /* Court */
     --color-court: #384959;
     --color-on-court: #ffffff;
     --color-court-line: #88bdf2;
 
-    /* 3. The signal */
+    /* Winner */
     --color-winner: #ffa896;
     --color-on-winner: #38000a;
 
-    /* 4. The header */
+    /* Header */
     --color-header: #38000a;
     --color-on-header: #ffffff;
     --color-current: #ffa896;
@@ -214,7 +214,7 @@ a {
 .site-header ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-m); /* no gap between lines, 16px between links */
+  gap: 0 var(--space-m);
 }
 
 .site-header li a {
@@ -245,9 +245,7 @@ section > * + * {
 }
 
 main > section {
-  margin-top: var(
-    --space-l
-  ); /* more air between big sections than inside them */
+  margin-top: var(--space-l);
   scroll-margin-top: 5rem;
 }
 
@@ -263,9 +261,7 @@ main > section {
 
 .match {
   background-color: var(--color-card);
-  color: var(
-    --color-text
-  ); /* needed: these cards sit inside the court, where text is white */
+  color: var(--color-text); /* the court around it has white text */
   padding: var(--space-s) 0.75rem;
 }
 
@@ -274,7 +270,7 @@ main > section {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  font-size: 0.75rem; /* 12px */
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
   text-transform: uppercase;
@@ -284,7 +280,7 @@ main > section {
 }
 
 .match-days {
-  position: sticky; /* stays at the top while scroll the matches */
+  position: sticky;
   top: 0;
   z-index: 1;
 }
@@ -332,11 +328,11 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   gap: var(--space-s);
   padding: var(--space-s) 0.25rem 0.875rem;
   cursor: pointer;
-  list-style: none; /* hides the browser's own triangle */
+  list-style: none; /* no default triangle */
 }
 
 .event-header::-webkit-details-marker {
-  display: none; /* the same, for older Safari */
+  display: none;
 }
 
 .event-header::after {
@@ -344,14 +340,14 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   flex-shrink: 0;
   width: 0.625rem;
   height: 0.625rem;
-  margin-left: auto; /* pushes the arrow to the far right */
+  margin-left: auto;
   border-right: 3px solid currentColor;
   border-bottom: 3px solid currentColor;
-  transform: rotate(45deg); /* points down: closed */
+  transform: rotate(45deg);
 }
 
 .event-group[open] > .event-header::after {
-  transform: rotate(-135deg); /* points up: open */
+  transform: rotate(-135deg);
 }
 
 .event-title {
@@ -379,8 +375,8 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 }
 
 .team {
-  flex: 1; /* take all the space the numbers leave */
-  min-width: 0; /* allow shrinking, so long names wrap */
+  flex: 1;
+  min-width: 0; /* lets long names wrap */
   font-size: 0.9375rem;
   line-height: 1.2;
 }
@@ -394,10 +390,10 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 .set-scores span {
   width: 1.75rem;
   text-align: center;
-  font-variant-numeric: tabular-nums; /* every digit equally wide */
+  font-variant-numeric: tabular-nums;
 }
 
-/* A set this team lost: quiet. The won sets stay dark, so can read who won each one */
+/* Sets this team lost */
 .lost {
   color: var(--color-muted);
 }
@@ -408,10 +404,10 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 }
 
 .sets {
-  border: 2px solid var(--color-rule); /* the loser's box: an outline, no fill */
+  border: 2px solid var(--color-rule);
   flex-shrink: 0;
-  width: 2rem; /* fixed: a narrow "1" would shift the scores beside it */
-  font-family: var(--font-title); /* slab numbers, like an old scoreboard */
+  width: 2rem; /* fixed, a narrow 1 would shift the scores */
+  font-family: var(--font-title);
   font-size: 1.375rem;
   font-weight: 800;
   padding-top: 0.125rem;
@@ -424,9 +420,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 }
 
 .is-winner .sets {
-  background-color: var(
-    --color-winner
-  ); /* filled = winner, even without seeing color */
+  background-color: var(--color-winner); /* filled box, so the winner shows without color */
   border-color: var(--color-winner);
   color: var(--color-on-winner);
 }
@@ -438,7 +432,6 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 }
 
 .score-note {
-  /* No color needed: it sits in .event-group and inherits the white court text */
   font-size: 0.875rem;
   scroll-margin-top: 5rem; /* the "Score note" link stops below the sticky day strip */
 }
@@ -448,7 +441,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   padding: 0 0.25rem var(--space-s);
 }
 
-/* 5c. Live Scores only */
+/* Live Scores */
 
 .live-status {
   background-color: var(--color-card);
@@ -493,7 +486,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   text-align: left;
 }
 
-/* The second column is "Sets Won": the same scoreboard numbers as on Schedule */
+/* Sets Won column */
 .score-table td:nth-child(2) {
   font-family: var(--font-title);
   font-size: 1.375rem;
@@ -555,7 +548,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 
 .standings tr:target,
 .standings tr:target th {
-  background-color: var(--color-rule); /* the row someone reached from Teams */
+  background-color: var(--color-rule); /* row linked from Teams */
 }
 
 .team-card .status-badge {
@@ -578,7 +571,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
 .team-card {
   background-color: var(--color-card);
   display: grid;
-  grid-template-columns: auto 1fr; /* badge, then everything else */
+  grid-template-columns: auto 1fr;
   column-gap: var(--space-m);
   align-content: start;
   padding: var(--space-m);
@@ -604,7 +597,7 @@ main:has(#feb-21 :target) .match-days a[href="#feb-21"] {
   width: 4rem;
   height: 4rem;
   outline: 1px solid var(--color-court-line);
-  outline-offset: -5px; /* a stitched edge, like a jersey patch */
+  outline-offset: -5px;
   font-family: var(--font-title);
   font-size: 1.0625rem;
   font-weight: 800;
