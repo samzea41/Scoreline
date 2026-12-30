@@ -4,12 +4,14 @@ Live scores, schedules, and standings for the 2026 NECVL D3 East volleyball leag
 
 *The first version (`v0`, four static HTML/CSS pages) is still live at [samzea41.github.io/Scoreline/v0](https://samzea41.github.io/Scoreline/v0/).*
 
-<img width="2276" height="1302" alt="Scoreline live scores dashboard" src="PASTE_IMAGE_1_URL_HERE" />
+<img width="2276" height="1302" alt="Scoreline live scores dashboard" src="https://github.com/user-attachments/assets/ae878fee-dbda-4897-b827-5525338d54f0" />
 
 <details>
 <summary>More screenshots (Schedule &amp; match results)</summary>
 <br />
-<img width="2276" height="1302" alt="Scoreline schedule and match results view" src="PASTE_IMAGE_2_URL_HERE" />
+<img width="2276" height="1302" alt="Scoreline schedule and match results view" src="https://github.com/user-attachments/assets/901ea943-0355-4c50-b5e8-9e3f18394d63" />
+
+
 </details>
 
 ## How it works
@@ -36,11 +38,11 @@ Requires **Docker** with **Docker Compose**.
 
 1. Clone the repository and create your local environment file:
 
-   ```bash
-   git clone [https://github.com/samzea41/Scoreline.git](https://github.com/samzea41/Scoreline.git)
-   cd Scoreline
-   cp .env.example .env
-   ```
+```bash
+git clone https://github.com/samzea41/Scoreline.git
+cd Scoreline
+cp .env.example .env
+```
 
 2. Open `.env` and set your two passwords.
 
