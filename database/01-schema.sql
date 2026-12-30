@@ -29,3 +29,19 @@ CREATE TABLE sets (
     FOREIGN KEY (match_id) REFERENCES matches(id),
     CHECK (set_number BETWEEN 1 AND 3)
 );
+
+CREATE TABLE admins (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE job_runs (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    job VARCHAR(50) NOT NULL,
+    started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    finished_at DATETIME DEFAULT NULL,
+    status ENUM('running', 'ok', 'problems', 'failed') NOT NULL DEFAULT 'running',
+    message TEXT
+);

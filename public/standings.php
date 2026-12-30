@@ -1,29 +1,26 @@
 <?php
 require __DIR__ . '/../src/bootstrap.php';
+require __DIR__ . '/../src/standings.php';
+
+$teams = standings();
+$groups = [
+  'qualified-group' => array_slice($teams, 0, REGIONAL_SPOTS),
+  'non-qualified-group' => array_slice($teams, REGIONAL_SPOTS),
+];
+$rank = 0;
 
 $title = 'Standings';
-$description = 'Final 2026 NECVL D3 East standings: matches, sets and points for all 10 teams.';
+$description = 'Standings for the 2026 NECVL D3 East volleyball season.';
 $active = 'standings';
 require __DIR__ . '/../src/header.php';
 ?>
 
 <main id="main">
   <h1>Standings</h1>
-  <p>
-    2026 season. Final, through
-    <time datetime="2026-02-21">February 21, 2026</time>.
-  </p>
 
-  <!-- This wrapper is where you will handle small screens in CSS. -->
-  <div
-    class="table-wrapper"
-    tabindex="0"
-    role="region"
-    aria-label="Standings table">
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Standings table">
     <table class="standings">
-      <caption>
-        NECVL D3 East, ranked by matches won
-      </caption>
+      <caption>NECVL D3 East, ranked by matches won</caption>
       <thead>
         <tr>
           <th scope="col">Rank</th>
@@ -37,144 +34,33 @@ require __DIR__ . '/../src/header.php';
           <th scope="col">Status</th>
         </tr>
       </thead>
-
-      <!-- Top 5: Invited to Regionals -->
-      <tbody class="qualified-group">
-        <!-- Each id lets teams.php link straight to that row. -->
-        <tr id="usm" data-status="qualified">
-          <td>1</td>
-          <th scope="row">University of Southern Maine</th>
-          <td>9</td>
-          <td>0</td>
-          <td>18</td>
-          <td>1</td>
-          <td>469</td>
-          <td>325</td>
-          <td><span class="status-badge">Regionals</span></td>
-        </tr>
-        <tr id="snhu" data-status="qualified">
-          <td>2</td>
-          <th scope="row">Southern New Hampshire University</th>
-          <td>8</td>
-          <td>1</td>
-          <td>16</td>
-          <td>3</td>
-          <td>453</td>
-          <td>357</td>
-          <td><span class="status-badge">Regionals</span></td>
-        </tr>
-        <tr id="colby" data-status="qualified">
-          <td>3</td>
-          <th scope="row">Colby College</th>
-          <td>7</td>
-          <td>2</td>
-          <td>15</td>
-          <td>6</td>
-          <td>451</td>
-          <td>349</td>
-          <td><span class="status-badge">Regionals</span></td>
-        </tr>
-        <tr id="bridgewater" data-status="qualified">
-          <td>4</td>
-          <th scope="row">Bridgewater State University</th>
-          <td>6</td>
-          <td>3</td>
-          <td>12</td>
-          <td>9</td>
-          <td>447</td>
-          <td>393</td>
-          <td><span class="status-badge">Regionals</span></td>
-        </tr>
-        <tr id="une" data-status="qualified">
-          <td>5</td>
-          <th scope="row">University of New England</th>
-          <td>5</td>
-          <td>4</td>
-          <td>13</td>
-          <td>9</td>
-          <td>496</td>
-          <td>422</td>
-          <td><span class="status-badge">Regionals</span></td>
-        </tr>
-      </tbody>
-
-      <!-- Teams 6–10: Outside Regional Cutoff -->
-      <tbody class="non-qualified-group">
-        <tr id="bates">
-          <td>6</td>
-          <th scope="row">Bates College</th>
-          <td>4</td>
-          <td>5</td>
-          <td>9</td>
-          <td>12</td>
-          <td>430</td>
-          <td>470</td>
-          <td>
-            <span aria-hidden="true">—</span>
-            <span class="sr-only">Not invited</span>
-          </td>
-        </tr>
-        <tr id="umaine-b">
-          <td>7</td>
-          <th scope="row">University of Maine - B</th>
-          <td>3</td>
-          <td>6</td>
-          <td>9</td>
-          <td>12</td>
-          <td>434</td>
-          <td>445</td>
-          <td>
-            <span aria-hidden="true">—</span>
-            <span class="sr-only">Not invited</span>
-          </td>
-        </tr>
-        <tr id="umass-dartmouth">
-          <td>8</td>
-          <th scope="row">UMass Dartmouth</th>
-          <td>2</td>
-          <td>7</td>
-          <td>5</td>
-          <td>15</td>
-          <td>343</td>
-          <td>420</td>
-          <td>
-            <span aria-hidden="true">—</span>
-            <span class="sr-only">Not invited</span>
-          </td>
-        </tr>
-        <tr id="champlain">
-          <td>9</td>
-          <th scope="row">Champlain College</th>
-          <td>1</td>
-          <td>8</td>
-          <td>4</td>
-          <td>16</td>
-          <td>364</td>
-          <td>428</td>
-          <td>
-            <span aria-hidden="true">—</span>
-            <span class="sr-only">Not invited</span>
-          </td>
-        </tr>
-        <tr id="bowdoin-b">
-          <td>10</td>
-          <th scope="row">Bowdoin College - B</th>
-          <td>0</td>
-          <td>9</td>
-          <td>0</td>
-          <td>18</td>
-          <td>174</td>
-          <td>452</td>
-          <td>
-            <span aria-hidden="true">—</span>
-            <span class="sr-only">Not invited</span>
-          </td>
-        </tr>
-      </tbody>
+      <?php foreach ($groups as $group => $rows): ?>
+        <tbody class="<?= $group ?>">
+          <?php foreach ($rows as $team): ?>
+            <tr id="<?= e($team['slug']) ?>">
+              <td><?= ++$rank ?></td>
+              <th scope="row"><?= e($team['name']) ?></th>
+              <td><?= $team['matches_won'] ?></td>
+              <td><?= $team['matches_lost'] ?></td>
+              <td><?= $team['sets_won'] ?></td>
+              <td><?= $team['sets_lost'] ?></td>
+              <td><?= $team['points_for'] ?></td>
+              <td><?= $team['points_against'] ?></td>
+              <td>
+                <?php if ($rank <= REGIONAL_SPOTS): ?>
+                  <span class="status-badge">Regionals</span>
+                <?php else: ?>
+                  <span aria-hidden="true">—</span><span class="sr-only">Not invited</span>
+                <?php endif; ?>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      <?php endforeach; ?>
     </table>
   </div>
 
-  <p>The top 5 teams were invited to regionals.</p>
+  <p>The top <?= REGIONAL_SPOTS ?> teams were invited to regionals.</p>
 </main>
 
 <?php require __DIR__ . '/../src/footer.php'; ?>
