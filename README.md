@@ -1,12 +1,16 @@
 # Scoreline
 
-<img width="3378" height="1891" alt="image" src="https://github.com/user-attachments/assets/5d3f2987-f8ef-4664-bdcf-946e3a8d8f07" />
-<img width="3378" height="1891" alt="image" src="https://github.com/user-attachments/assets/b8be71e6-6eea-4074-b5d1-5334294f1a5b" />
-
-
 Live scores, schedules, and standings for the 2026 NECVL D3 East volleyball league. Organizers enter set scores in the admin panel, and fans see updates within 15 seconds.
 
 *The first version (`v0`, four static HTML/CSS pages) is still live at [samzea41.github.io/Scoreline/v0](https://samzea41.github.io/Scoreline/v0/).*
+
+<img width="2276" height="1302" alt="Scoreline live scores dashboard" src="PASTE_IMAGE_1_URL_HERE" />
+
+<details>
+<summary>More screenshots (Schedule &amp; match results)</summary>
+<br />
+<img width="2276" height="1302" alt="Scoreline schedule and match results view" src="PASTE_IMAGE_2_URL_HERE" />
+</details>
 
 ## How it works
 
@@ -40,10 +44,15 @@ Requires **Docker** with **Docker Compose**.
 
 2. Open `.env` and set your two passwords.
 
-3. Start the containers and create an admin account:
+3. Build and start the containers:
 
    ```bash
    docker compose up -d --build
+   ```
+
+4. Wait a few seconds for MySQL to finish initializing on the first run, then create an admin account:
+
+   ```bash
    docker compose exec web php src/create-admin.php
    ```
 
