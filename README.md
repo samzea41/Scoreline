@@ -30,7 +30,7 @@ A few deliberate design choices in `v1.0`:
 
 * **Web root isolation:** Only `public/` has a web address. Shared application code sits in `src/`, and SQL schemas plus 2026 season results live in `database/` outside the web root.
 * **Calculated standings, not stored totals:** Storing win/loss counters separately makes it easy for standings to drift when an organizer fixes a typo in a past match. Scoreline treats set scores as the single source of truth and computes the table directly from them, so fixing a set score fixes the standings automatically.
-* **Automated data sanity checks:** `src/hourly.php` flags results that cannot happen in real volleyball—such as a final set ending `25-24` or a match still marked live from an earlier day—and records every run in `job_runs`.
+* **Automated data sanity checks:** `src/hourly.php` flags results that cannot happen in real volleyball, such as a final set ending `25-24` or a match still marked live from an earlier day, and records every run in `job_runs`.
 
 ## Run it locally
 
