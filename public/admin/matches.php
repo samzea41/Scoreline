@@ -4,6 +4,10 @@ require __DIR__ . '/../../src/auth.php';
 requireLogin();
 
 $errors = [];
+$teamA = 0;
+$teamB = 0;
+$playedOn = '';
+$venue = '';
 $teams = db()->query('SELECT id, name FROM teams ORDER BY name')->fetchAll(PDO::FETCH_KEY_PAIR);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -15,8 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if (!isset($teams[$teamA], $teams[$teamB]) || $teamA === $teamB) {
     $errors[] = 'Choose two different teams.';
-  }
-  // PHP turns 2026-02-31 into March 3, so compare it with what was sent.
+  }  
   $date = DateTime::createFromFormat('!Y-m-d', $playedOn);
   if (!$date || $date->format('Y-m-d') !== $playedOn) {
     $errors[] = 'Choose a real date.';
@@ -47,16 +50,17 @@ require __DIR__ . '/../../src/header.php';
     <?= csrfField() ?>
     <h2>Create a match</h2>
     <?php foreach (['a' => 'Team A', 'b' => 'Team B'] as $side => $label): ?>
+    <?php $chosen = $side === 'a' ? $teamA : $teamB; ?>
       <label><?= $label ?>
         <select name="team_<?= $side ?>_id">
           <?php foreach ($teams as $id => $name): ?>
-            <option value="<?= $id ?>"><?= e($name) ?></option>
+          <option value="<?= $id ?>" <?= $id === $chosen ? 'selected' : '' ?>><?= e($name) ?></option>        
           <?php endforeach; ?>
         </select>
       </label>
     <?php endforeach; ?>
-    <label>Date <input type="date" name="played_on" required /></label>
-    <label>Venue <input name="venue" maxlength="150" required /></label>
+    <label>Date <input type="date" name="played_on" value="<?= e($playedOn) ?>" required /></label>
+    <label>Venue <input name="venue" value="<?= e($venue) ?>" maxlength="150" required /></label>
     <button type="submit">Create</button>
   </form>
 </main>
